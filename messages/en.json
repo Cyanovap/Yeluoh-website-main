@@ -1,0 +1,314 @@
+{
+  "Nav": {
+    "start": "Start",
+    "oneOnOneTraining": "One-on-One Training",
+    "liveAndPropAccounts": "Live & Prop Accounts",
+    "openAccount": "Open an Account",
+    "servicesSupport": "Services & Support"
+  },
+  "AccountOpeningPage": {
+    "title": "Open an Account",
+    "introduction": "Your trading plan depends on your trading needs.",
+    "thankYou": "Thank you for taking the first step toward opening a regulated FCM futures trading account!",
+    "nextStepsTitle": "What happens next?",
+    "nextSteps": "See the detailed steps on the right. A customer service representative will also contact you within 24 hours to discuss your futures trading needs."
+  },
+  "Footer": {
+    "rights": "All rights reserved.",
+    "disclaimer": "Futures, forex, and options trading involve substantial risk and are not suitable for all investors. Trade only with risk capital—money you can afford to lose in full. Educational content on this site is for reference only and does not constitute financial or investment advice."
+  },
+  "TutorialPage": {
+    "title": "Trading Tutorial",
+    "description": "Learn ICT/SMC, price action, and practical methods to elevate your trading to a professional level.",
+    "cards": {
+      "ictSmc": {
+        "title": "ICT / SMC",
+        "description": "A complete walk-through of Inner Circle Trader and Smart Money Concepts, from market structure to entry models.",
+        "cta": "Start reading"
+      }
+    }
+  },
+  "ToolPage": {
+    "title": "Trading Tools",
+    "description": "Practical calculators and utilities to support your day-to-day trading workflow.",
+    "cards": {
+      "positionCalculator": {
+        "title": "Position Size Calculator",
+        "description": "Compute position size, risk, and take-profit PnL for self-defined trades or pasted community signals.",
+        "cta": "Open calculator"
+      }
+    }
+  },
+  "PositionCalculator": {
+    "modes": {
+      "regular": "Regular",
+      "community": "Community",
+      "ariaGroupLabel": "Position calculator mode selector",
+      "ariaSwitchTo": "Switch to {mode} mode"
+    },
+    "regular": {
+      "title": "Position Size Calculator",
+      "fields": {
+        "dollarRisk": {
+          "label": "Dollar Risk (USDT)",
+          "description": "Maximum risk amount for this trade.",
+          "placeholder": "100.00"
+        },
+        "entryPrice": {
+          "label": "Entry Price",
+          "description": "The price at which you plan to enter the trade.",
+          "placeholder": "50000.00"
+        },
+        "stopLoss": {
+          "label": "Stop Loss",
+          "description": "The price at which you'll exit the trade to limit losses.",
+          "placeholder": "48000.00"
+        }
+      }
+    },
+    "community": {
+      "title": "Community Strategy Calculator",
+      "fields": {
+        "dollarRisk": {
+          "label": "Dollar Risk (USDT)",
+          "description": "Maximum risk amount for this trade.",
+          "placeholder": "100.00"
+        },
+        "strategyText": {
+          "label": "Strategy Details",
+          "description": "Paste your community strategy in the field above.",
+          "placeholder": "e.g.\n标的：BTC\n方向：多\n进场：50000\n止盈：52000/55000\n止损：48000"
+        }
+      },
+      "errors": {
+        "parse": "Unable to parse the strategy. Please confirm the format."
+      }
+    },
+    "result": {
+      "headingRegular": "{direction} Position",
+      "headingCommunity": "{direction} Position — {symbol}",
+      "entryPrice": "Entry Price",
+      "positionSize": "Position Size",
+      "positionSizeValue": "${usdt} USDT ({units} units)",
+      "riskPercentage": "Risk Percentage",
+      "maxLoss": "Max Loss",
+      "takeProfitLevels": "Take Profit Levels",
+      "takeProfitItem": "TP{n}: {price} → +${profit} USDT"
+    },
+    "directions": {
+      "long": "Long",
+      "short": "Short"
+    },
+    "actions": {
+      "clear": "Clear"
+    }
+  },
+  "TutorialChapter": {
+    "previousLabel": "Previous",
+    "nextLabel": "Next",
+    "tableOfContents": "On This Page",
+    "chapters": "Chapters",
+    "chaptersMobileTrigger": "All chapters",
+    "closeChapters": "Close",
+    "currentChapter": "Current chapter"
+  },
+  "HomePage": {
+    "title": "YELUOH TRADING",
+    "eyebrow": "Order Flow · Trader Education",
+    "headline": "Futures · Commodities · Forex",
+    "subtitle": "The leading Chinese-language order flow trading community.",
+    "joinCommunity": "Contact Us",
+    "trustedBy": "Trusted by 3000+ users",
+    "bullishSignal": "Bullish Signal",
+    "symbol": "Symbol",
+    "direction": "Direction",
+    "long": "Long",
+    "short": "Short",
+    "entry": "Entry",
+    "takeProfit": "Take Profit",
+    "stopLoss": "Stop Loss",
+    "learnMore": "Learn more",
+    "exchangesTitle": "Recommended Trading Tools, Brokers & Prop Firms",
+    "exchangesDescription": "Co-creating exceptional communities",
+    "audience": {
+      "eyebrow": "WHO WE SERVE",
+      "title": "For everyone on the order flow journey",
+      "subtitle": "Whether you are reading the DOM for the first time or training a trading team, there is a path for you here.",
+      "beginners": {
+        "title": "New Traders",
+        "description": "Before risking real capital, build a solid foundation in market microstructure, DOM reading, and session context."
+      },
+      "activeTraders": {
+        "title": "Active Order Flow Traders",
+        "description": "Develop a deeper command of Footprint charts, Delta, and liquidity analysis through structured teaching grounded in live-market practice."
+      },
+      "teams": {
+        "title": "Team Training & Partnerships",
+        "description": "Train trading teams, prop teams, or community members with structured course content that aligns trading language and methodology."
+      }
+    },
+    "courseSystem": {
+      "eyebrow": "CURRICULUM",
+      "title": "A Complete Learning Framework",
+      "description": "Structured specialist modules covering market context, liquidity, volume, footprint analysis, and the trading process—all built to professional standards.",
+      "marketStructure": { "title": "Market Structure", "description": "Understand trading sessions, auction theory, and how intraday price action revolves around liquidity to build a macro framework before reading the tape." },
+      "depthDom": { "title": "Market Depth & DOM", "description": "Read the order book: cancellations, stacking, absorption, and inducement. Distinguish genuine orders from traps designed to lure buyers or sellers." },
+      "volumeProfile": { "title": "Volume Profile", "description": "POC, value areas, and session volume reveal where trading activity concentrates—beyond simply watching where candles move." },
+      "footprintDelta": { "title": "Footprint & Delta", "description": "Study aggressive buying and selling at each price, stacked imbalances, and completed versus uncompleted trades at the tick level." },
+      "riskWorkflow": { "title": "Risk & Trading Workflow", "description": "Trading journals, scenario plans, and pre-trade checklists for volatile opens help make execution repeatable." }
+    },
+    "accountOpening": {
+      "eyebrow": "ACCOUNT SETUP SUPPORT",
+      "title": "From account opening to getting started, we guide you through the process",
+      "cta": "Contact Us Now",
+      "description": "We recommend account and trading environment options based on your markets and data needs, then help you through the process. No return promises—just clear, practical setup guidance.",
+      "benefits": {
+        "answers": "One-to-one guidance to avoid common pitfalls",
+        "paths": "Introductions to mainstream futures and forex account paths",
+        "training": "Order flow training available after account setup",
+        "transparent": "Transparent process; no trading on your behalf"
+      },
+      "steps": {
+        "requirements": {
+          "title": "Discuss your trading needs",
+          "description": "We learn your market preferences (such as futures or forex), capital range, trading hours, and whether you need order flow data connectivity."
+        },
+        "recommendation": {
+          "title": "Recommend platforms and options",
+          "description": "Based on compliance and market access, we suggest suitable futures brokers or trading channels and explain differences in commissions, margin, and data options."
+        },
+        "assistance": {
+          "title": "Guidance throughout account setup",
+          "description": "We help prepare documents, complete online or in-person onboarding, and guide software installation, funding, and transition from simulation, subject to the provider’s rules."
+        }
+      },
+      "disclaimer": "Accounts are opened with third-party providers. CYANOVAP provides recommendations and process assistance only; this is not investment solicitation. Make independent decisions based on your risk tolerance."
+    },
+    "timeline": {
+      "badge": "Free to join",
+      "title": "How to Start",
+      "subtitle": "Begin your steady profit journey with Kaiyn",
+      "steps": {
+        "joinCommunity": {
+          "title": "Join public community",
+          "description": "Start by joining our public Telegram community to connect with fellow traders and follow market discussions.",
+          "cta": {
+            "label": "Join community",
+            "url": "kaiyn.org/telegram"
+          },
+          "card": {
+            "name": "Kaiyn Capital",
+            "members": "3,463 members · 14 online",
+            "viewButton": "VIEW IN TELEGRAM"
+          }
+        },
+        "registerExchange": {
+          "title": "Register Partner Exchange",
+          "description": "Create your partner exchange account through our exclusive referral link to unlock community benefits.",
+          "cta1": {
+            "label": "Create account on <brand>Bitget</brand>"
+          },
+          "cta2": {
+            "label": "Create account on <brand>Binance</brand>"
+          },
+          "card": {
+            "emailLabel": "Email / Phone number",
+            "emailPlaceholder": "Email / Phone number",
+            "passwordLabel": "Password",
+            "passwordPlaceholder": "Set a password",
+            "inviteLabel": "Referral code (optional)",
+            "agreement": "I have read and agree to the User Agreement and Privacy Policy",
+            "marketing": "I agree to receive marketing communications from Bitget",
+            "submitButton": "Create account",
+            "divider": "Or sign in with",
+            "google": "Continue with Google",
+            "apple": "Continue with Apple",
+            "wallet": "Connect wallet",
+            "haveAccount": "Already have an account?",
+            "goLogin": "Sign in"
+          }
+        },
+        "kycDeposit": {
+          "title": "Finish KYC & Deposit",
+          "description": "Complete KYC verification on the partner exchange and make your first deposit to start trading.",
+          "cta": {
+            "label": "Ask how to KYC & deposit"
+          },
+          "card": {
+            "title": "Send USDT",
+            "kycBadge": "KYC verified",
+            "network": "TRC20 (Tron Network)",
+            "fromName": "My Wallet",
+            "toName": "Bitget",
+            "feeLabel": "Network Fee",
+            "feeValue": "~ 1.00 USDT",
+            "arrivalLabel": "Estimated Arrival",
+            "arrivalValue": "~ 1 min",
+            "submitButton": "Confirm Transfer"
+          }
+        },
+        "contactAdmin": {
+          "title": "Contact our admin",
+          "description": "Reach out to our admin to gain access to the private signal group and exclusive resources.",
+          "cta": {
+            "label": "Contact admin"
+          },
+          "card": {
+            "adminName": "Kaiyn Admin",
+            "adminStatus": "Online",
+            "userMessage": "How can I join the private strategy group for free?",
+            "adminMessage": "Just send me your exchange UID and wait for the review to complete."
+          }
+        }
+      }
+    },
+    "cards": {
+      "telegramSignal": {
+        "title": "Telegram Signal",
+        "description": "Instant trading signal alerts. Stay ahead of every market move."
+      },
+      "strategyGroup": {
+        "title": "Strategy Group",
+        "description": "Align your trading bias with other traders. Get proven entry and exit strategies."
+      },
+      "tradingTutorial": {
+        "title": "Trading Tutorial",
+        "description": "Learn ICT/SMC, Price Action, and proven methods. Elevate your trading to professional level."
+      },
+      "concepts": {
+        "marketStructure": {
+          "title": "Market Structure",
+          "description": "A bullish market structure consists of consecutive Higher Highs (HH) and Higher Lows (HL), while a bearish market structure consists of Lower Highs (LH) and Lower Lows (LL), representing buyer-dominated and seller-dominated markets respectively. When a swing high or low is broken, it is called a Market Structure Break (MSB/BOS), signaling trend continuation; when the previous high before the most recent LL is broken, it is called a Market Structure Shift (MSS/CHOCH), signaling a trend reversal. A high-quality MSS should be accompanied simultaneously by a liquidity sweep, a significant Displacement, and the formation of an Imbalance zone."
+        },
+        "liquidity": {
+          "title": "Liquidity",
+          "description": "Institutional entries require large order matching, making swing highs/lows and equal highs/lows (EQH/EQL) the most common liquidity accumulation zones where smart money completes order flow exchange with retail traders. A Liquidity Sweep refers to price breaking through a liquidity zone and then rapidly retracing — this is the starting point of every bullish or bearish move, and chasing entries at the moment of the break is a mistake. After sweeping liquidity, price delivery is classified as either Low Resistance Liquidity Run (LRLR, smooth price delivery) or High Resistance Liquidity Run (HRLR, choppy and obstructed), and a Change in State of Delivery (CISD) is another key signal for identifying reversals."
+        },
+        "imbalance": {
+          "title": "Imbalance",
+          "description": "When smart money drives a large displacement with significant capital, some limit orders cannot be filled efficiently, creating a liquidity imbalance zone that the algorithm will guide price back to in the future for rebalancing. In three consecutive candles, if the wicks of the first and third candles do not fully overlap, the middle area is a Fair Value Gap (FVG); if an FVG is fully consumed without being rebalanced, it transforms into an Inverse Fair Value Gap (IFVG), which carries stronger significance. Two opposing FVGs overlapping form a Balanced Price Range (BPR), and price should react quickly upon contact; when an FVG retracement fills no more than 50% before reversing, it is called an IOFED, indicating an exceptionally strong market condition."
+        },
+        "supplyAndDemand": {
+          "title": "Supply and Demand",
+          "description": "An Order Block (OB) is a zone where institutions place large-scale orders, identified as the last opposing candle before a significant displacement; a high-quality OB must simultaneously satisfy three conditions: a liquidity sweep, a significant Displacement that produces an FVG, and a completed MSS. When an OB forms an MSS but is subsequently broken in the opposite direction, the order flow reverses and that zone becomes a Breaker Block; if an OB is engulfed directly without first forming an MSS, it becomes a Mitigation Block. A Propulsion Block represents smart money re-advancing after retesting an OB, and price should not break its midpoint (MT); a Rejection Block and a Reclaimed Block represent strong exit intent and the repurposing of an OB following a market structure reversal, respectively."
+        },
+        "ipda": {
+          "title": "Interbank Price Delivery Algorithm",
+          "description": "Under IPDA control, price delivery exists in only four states: Consolidation, Expansion, Retracement, and Reversal, and all price action originates from a ranging phase. During Consolidation, look for long entries when Discount zones or SSL are swept, and short entries when Premium zones or BSL are swept; the Expansion phase represents market maker repricing, while Retracement sees price refilling FVGs before continuing in the delivery direction. A Reversal requires waiting for a HTF POI to be reached and confirmed by an MSS/CISD — attempting to trade a trend change before price reaches a key higher-timeframe level is a low-probability approach."
+        },
+        "dealingRange": {
+          "title": "Dealing Range",
+          "description": "Any meaningful Swing High and Swing Low can define a dealing range: above the equilibrium midpoint (EQ) is the Premium zone and below is the Discount zone — seek shorts in Premium and longs in Discount. OBs, FVGs, and liquidity within the range are collectively called PDA (Premium Discount Arrays); External Range Liquidity (ERL) refers to old highs and lows, Internal Range Liquidity (IRL) refers to OBs and FVGs, and price perpetually delivers between ERL and IRL. The current PDA that price is attracted to is called the Draw on Liquidity (DOL) and is the core basis for all trading decisions; the Optimal Trade Entry (OTE) falls between the 0.62 and 0.79 Fibonacci levels, offering a favorable risk-to-reward ratio but must be used in confluence with other concepts."
+        },
+        "advancedMarketStructure": {
+          "title": "Advanced Market Structure",
+          "description": "Top-Down Analysis requires establishing directional Bias and DOL on the Higher Time Frame (HTF), identifying trade setups on the Medium Time Frame (MTF), and refining entries on the Lower Time Frame (LTF) — each level serves a distinct purpose. The three-phase model PO3 (Power of Three) is the most foundational concept in ICT/SMC, consisting of Accumulation, Manipulation, and Distribution; after the manipulation leg sweeps liquidity, price delivers rapidly in the true direction, with Standard Deviation (STDV) levels of -2 to -2.5 serving as retracement targets and -3.5 to -4 as reversal targets. The Market Maker Model (MMXM) describes the complete LTF manifestation of HTF IRL-to-ERL delivery — all LTF price action ultimately serves the HTF, and when LTF price reaches an HTF PDA, the LTF delivery direction will fully reverse."
+        },
+        "entry": {
+          "title": "Entry",
+          "description": "Before entry, seven steps must be completed: establish a clear bullish or bearish Bias, identify a HTF POI, wait for a MTF liquidity sweep into the HTF POI, confirm IRL, ERL, and DOL, define the MMXM position on the LTF, seek opportunities within Discount or Premium zones, and only enter when the risk-to-reward ratio exceeds 1:1. The three core entry models are the ICT 2022 Model (liquidity sweep → MSS → entry respecting FVG), the Silver Bullet model (same criteria but restricted to three specific kill zones), and the Unicorn model (requires confluence of an FVG and a Breaker Block for entry). The TGIF model is exclusively for Fridays, exploiting the tendency for a 20–30% weekly range retracement to occur on Friday following a strong directional week — it requires confirming the extreme was formed on Monday or Tuesday, three consecutive same-direction candles from Tuesday through Thursday, and then waiting for MSS/CISD confirmation before entering."
+        }
+      }
+    }
+  }
+}

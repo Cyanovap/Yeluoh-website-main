@@ -1,0 +1,314 @@
+{
+  "Nav": {
+    "start": "开始",
+    "oneOnOneTraining": "一对一培训",
+    "liveAndPropAccounts": "实盘账户与自营账户",
+    "openAccount": "开设账户",
+    "servicesSupport": "服务与支持"
+  },
+  "AccountOpeningPage": {
+    "title": "开设账户",
+    "introduction": "您的交易方案取决于您的交易需求。",
+    "thankYou": "感谢您迈出开设正规 FCM 期货交易账户的第一步！",
+    "nextStepsTitle": "接下来会发生什么？",
+    "nextSteps": "请查看右侧的详细步骤说明。我们的客服代表也会在 24 小时内与您联系，讨论您的期货交易需求。"
+  },
+  "Footer": {
+    "rights": "保留所有权利。",
+    "disclaimer": "期货、外汇及期权交易涉及重大风险，并不适合所有投资者。交易应仅使用风险资金（即可承受全额亏损的资金）。本站教育内容仅供参考，不构成任何形式的财务或投资建议。"
+  },
+  "TutorialPage": {
+    "title": "交易教学",
+    "description": "学习 ICT/SMC、价格行为与实战方法，提升到专业交易水准。",
+    "cards": {
+      "ictSmc": {
+        "title": "ICT / SMC",
+        "description": "完整解析 Inner Circle Trader 与 Smart Money Concepts，从市场结构到进场模型一次掌握。",
+        "cta": "开始阅读"
+      }
+    }
+  },
+  "ToolPage": {
+    "title": "交易工具",
+    "description": "提供实用的计算器与小工具，辅助你的日常交易流程。",
+    "cards": {
+      "positionCalculator": {
+        "title": "仓位大小计算器",
+        "description": "计算仓位、风险与止盈盈亏，可自定义交易或粘贴社区信号自动解析。",
+        "cta": "打开计算器"
+      }
+    }
+  },
+  "PositionCalculator": {
+    "modes": {
+      "regular": "常规",
+      "community": "社区",
+      "ariaGroupLabel": "仓位计算器模式切换",
+      "ariaSwitchTo": "切换到 {mode} 模式"
+    },
+    "regular": {
+      "title": "仓位大小计算器",
+      "fields": {
+        "dollarRisk": {
+          "label": "风险金额（USDT）",
+          "description": "本次交易可承担的最大亏损。",
+          "placeholder": "100.00"
+        },
+        "entryPrice": {
+          "label": "进场价",
+          "description": "你计划进场的价格。",
+          "placeholder": "50000.00"
+        },
+        "stopLoss": {
+          "label": "止损价",
+          "description": "用于控制亏损的离场价格。",
+          "placeholder": "48000.00"
+        }
+      }
+    },
+    "community": {
+      "title": "社区策略计算器",
+      "fields": {
+        "dollarRisk": {
+          "label": "风险金额（USDT）",
+          "description": "本次交易可承担的最大亏损。",
+          "placeholder": "100.00"
+        },
+        "strategyText": {
+          "label": "策略内容",
+          "description": "请将社区策略粘贴到上方。",
+          "placeholder": "示例：\n标的：BTC\n方向：多\n进场：50000\n止盈：52000/55000\n止损：48000"
+        }
+      },
+      "errors": {
+        "parse": "无法解析策略格式，请确认格式正确。"
+      }
+    },
+    "result": {
+      "headingRegular": "{direction}仓位",
+      "headingCommunity": "{direction}仓位 — {symbol}",
+      "entryPrice": "进场价",
+      "positionSize": "仓位大小",
+      "positionSizeValue": "${usdt} USDT（{units} 单位）",
+      "riskPercentage": "风险百分比",
+      "maxLoss": "最大亏损",
+      "takeProfitLevels": "止盈分级",
+      "takeProfitItem": "TP{n}：{price} → +${profit} USDT"
+    },
+    "directions": {
+      "long": "多头",
+      "short": "空头"
+    },
+    "actions": {
+      "clear": "清除"
+    }
+  },
+  "TutorialChapter": {
+    "previousLabel": "上一章",
+    "nextLabel": "下一章",
+    "tableOfContents": "本页目录",
+    "chapters": "章节",
+    "chaptersMobileTrigger": "全部章节",
+    "closeChapters": "关闭",
+    "currentChapter": "当前章节"
+  },
+  "HomePage": {
+    "title": "YELUOH TRADING",
+    "eyebrow": "订单流 · 交易者培训",
+    "headline": "期货 · 大宗商品 · 外汇",
+    "subtitle": "最好的订单流中文交易社区",
+    "joinCommunity": "联系我们",
+    "trustedBy": "已有 3000+ 用户信赖",
+    "bullishSignal": "看涨信号",
+    "symbol": "交易对",
+    "direction": "方向",
+    "long": "做多",
+    "short": "做空",
+    "entry": "进场点",
+    "takeProfit": "止盈",
+    "stopLoss": "止损",
+    "learnMore": "了解更多",
+    "exchangesTitle": "推荐的交易工具和经纪商、自营交易机构",
+    "exchangesDescription": "共同打造高质量交易社区",
+    "audience": {
+      "eyebrow": "我们为谁服务",
+      "title": "为每一位走在订单流路上的人",
+      "subtitle": "无论你是第一次读懂 DOM，还是要培训一支交易团队，这里都有对应的路径。",
+      "beginners": {
+        "title": "新手交易者",
+        "description": "在用真金白银冒险之前，先打好市场微观结构、DOM 解读和时段背景分析的扎实基础。"
+      },
+      "activeTraders": {
+        "title": "活跃的订单流交易者",
+        "description": "通过系统化教学与贴近实盘的讲解，深入掌握足迹图、Delta 与流动性分析。"
+      },
+      "teams": {
+        "title": "团队教学与合作",
+        "description": "用体系化的课程内容，培训交易团队、自营团队或社区成员，统一交易语言与方法论。"
+      }
+    },
+    "courseSystem": {
+      "eyebrow": "课程体系",
+      "title": "完整的学习架构",
+      "description": "围绕市场背景、流动性、成交量、足迹与交易流程的专项模块，按专业标准结构化搭建。",
+      "marketStructure": { "title": "市场结构", "description": "交易时段、拍卖理论与日内价格如何围绕流动性展开，建立读盘前的宏观框架。" },
+      "depthDom": { "title": "深度与 DOM", "description": "读懂挂单簿：撤单、堆单、吸收与诱导，辨别真实挂单与诱多诱空。" },
+      "volumeProfile": { "title": "成交量分布", "description": "POC、价值区与会话成交量——看清成交密集区，而不只盯着 K 线去向。" },
+      "footprintDelta": { "title": "足迹与 Delta", "description": "逐笔主动买卖、失衡堆叠，以及 tick 级别上的完成与未完成成交。" },
+      "riskWorkflow": { "title": "风控与交易流程", "description": "交易日志、情景预案与开盘波动下的下单前检查清单，让执行可重复。" }
+    },
+    "accountOpening": {
+      "eyebrow": "协助开户",
+      "title": "从开户到上手，有人带你走完流程",
+      "cta": "立即咨询",
+      "description": "根据你的品种与数据需求，推荐合适的开户与交易环境方案，并协助走完流程。不承诺收益，专注把配置讲清楚。",
+      "benefits": {
+        "answers": "一对一答疑，减少踩坑",
+        "paths": "推荐主流期货 / 外汇开户路径",
+        "training": "开户后可衔接订单流培训",
+        "transparent": "流程透明，不代客操盘"
+      },
+      "steps": {
+        "requirements": {
+          "title": "沟通交易需求",
+          "description": "了解你的品种偏好（期货 / 外汇等）、资金规模、交易时段与是否需要订单流数据接口。"
+        },
+        "recommendation": {
+          "title": "推荐平台与方案",
+          "description": "根据合规与市场接入条件，推荐合适的期货公司或交易渠道，并说明手续费、保证金与数据方案差异。"
+        },
+        "assistance": {
+          "title": "全程协助开户",
+          "description": "协助准备材料、完成线上或线下开户流程，并指导软件安装、入金与模拟盘过渡（以所选机构规则为准）。"
+        }
+      },
+      "disclaimer": "开户由第三方机构办理，CYANOVAP 仅作方案推荐与流程协助，不构成投资招揽。请根据自身风险承受能力独立决策。"
+    },
+    "timeline": {
+      "badge": "免费加入",
+      "title": "如何开始",
+      "subtitle": "从 Kaiyn 开始你的稳健获利之旅",
+      "steps": {
+        "joinCommunity": {
+          "title": "加入公开社区",
+          "description": "加入我们的公开 Telegram 社区，与其他交易者交流，跟进市场讨论。",
+          "cta": {
+            "label": "加入社区",
+            "url": "kaiyn.org/telegram"
+          },
+          "card": {
+            "name": "Kaiyn Capital",
+            "members": "3,463 位成员 · 14 人在线",
+            "viewButton": "在 Telegram 中查看"
+          }
+        },
+        "registerExchange": {
+          "title": "注册合作交易所账户",
+          "description": "通过专属邀请链接开通合作交易所账户，即可解锁社区权益。",
+          "cta1": {
+            "label": "在 <brand>Bitget</brand> 创建账户"
+          },
+          "cta2": {
+            "label": "在 <brand>Binance</brand> 创建账户"
+          },
+          "card": {
+            "emailLabel": "邮箱 / 手机号",
+            "emailPlaceholder": "邮箱 / 手机号",
+            "passwordLabel": "密码",
+            "passwordPlaceholder": "设置登录密码",
+            "inviteLabel": "邀请码（可选）",
+            "agreement": "我已阅读并同意《用户协议》和《隐私政策》",
+            "marketing": "我同意接收来自 Bitget 的营销信息",
+            "submitButton": "创建账户",
+            "divider": "或使用以下方式登录",
+            "google": "使用 Google 继续",
+            "apple": "使用 Apple 继续",
+            "wallet": "连接钱包",
+            "haveAccount": "已有账户？",
+            "goLogin": "登录"
+          }
+        },
+        "kycDeposit": {
+          "title": "完成 KYC 并入金",
+          "description": "在合作交易所完成 KYC 身份认证并完成首次入金后，即可开始交易。",
+          "cta": {
+            "label": "询问如何完成 KYC 与入金"
+          },
+          "card": {
+            "title": "发送 USDT",
+            "kycBadge": "KYC 已认证",
+            "network": "TRC20（Tron 网络）",
+            "fromName": "我的钱包",
+            "toName": "Bitget",
+            "feeLabel": "网络手续费",
+            "feeValue": "~ 1.00 USDT",
+            "arrivalLabel": "预计到账",
+            "arrivalValue": "~ 1 分钟",
+            "submitButton": "确认转账"
+          }
+        },
+        "contactAdmin": {
+          "title": "联系管理员",
+          "description": "联系管理员，开通私人策略群和其他社区专属资源权限。",
+          "cta": {
+            "label": "联系管理员"
+          },
+          "card": {
+            "adminName": "Kaiyn Admin",
+            "adminStatus": "在线",
+            "userMessage": "请问如何免费加入私人策略群？",
+            "adminMessage": "只要把你的交易所 UID 发给我，等待审核完成即可。"
+          }
+        }
+      }
+    },
+    "cards": {
+      "telegramSignal": {
+        "title": "Telegram 交易信号",
+        "description": "实时推送交易信号，及时跟上市场变化。"
+      },
+      "strategyGroup": {
+        "title": "策略交流群",
+        "description": "与其他交易者校准交易方向，获取经过验证的进出场策略。"
+      },
+      "tradingTutorial": {
+        "title": "交易教程",
+        "description": "学习 ICT/SMC、价格行为与实战方法，提升到专业交易水平。"
+      },
+      "concepts": {
+        "marketStructure": {
+          "title": "市场结构",
+          "description": "多头市场结构由连续的更高高点（HH）和更高低点（HL）构成；空头市场结构则由更低高点（LH）和更低低点（LL）构成，分别反映买方与卖方占据主导。价格突破关键摆动高点或低点，通常称为市场结构突破（MSB/BOS），代表趋势可能延续；若价格突破最近一个 LL 形成前的高点，则称为市场结构转变（MSS/CHOCH），代表趋势可能反转。高质量的 MSS 通常需要同时出现流动性扫荡、明显位移（Displacement），并形成失衡区（Imbalance）。"
+        },
+        "liquidity": {
+          "title": "流动性",
+          "description": "机构建仓需要足够的对手盘，因此摆动高低点与等高 / 等低点（EQH/EQL）往往是最常见的流动性聚集区，聪明钱也常在这些位置完成与散户的订单流交换。流动性扫荡（Liquidity Sweep）指价格突破流动性区域后又快速拉回；这往往是一段多空行情的起点，突破瞬间追单通常风险很高。扫荡之后的价格运行可分为低阻力流动性推进（LRLR，走势顺畅）与高阻力流动性推进（HRLR，走势受阻且反复），而价格交付状态变化（CISD）也是判断反转的重要信号。"
+        },
+        "imbalance": {
+          "title": "失衡",
+          "description": "当聪明钱用大额资金推动价格快速位移时，部分挂单来不及成交，便会形成流动性失衡区，后续算法通常会引导价格回到该区域完成再平衡。连续三根 K 线中，若第一根与第三根的影线没有完全重叠，中间留下的区域就是公允价值缺口（FVG）；若 FVG 尚未完成回补就被完全吞没，会转化为反向公允价值缺口（IFVG），参考意义更强。两个方向相反的 FVG 重叠时，会形成平衡价格区间（BPR），价格触及后通常应快速反应；若 FVG 回测只回补不超过 50% 就反转，则称为 IOFED，代表市场动能异常强。"
+        },
+        "supplyAndDemand": {
+          "title": "供需",
+          "description": "订单块（OB）是机构集中布置大额订单的区域，通常定义为明显位移前最后一根反向 K 线；高质量 OB 需要同时具备三项条件：完成流动性扫荡、出现产生 FVG 的明显位移，以及完成 MSS。若 OB 先形成 MSS，随后又被反向突破，说明订单流反转，该区域会转为 Breaker Block；若 OB 未形成 MSS 就被直接吞没，则会成为 Mitigation Block。Propulsion Block 代表聪明钱回测 OB 后再次推动价格，价格不应有效突破其中点（MT）；Rejection Block 与 Reclaimed Block 分别代表强烈离场意图，以及市场结构反转后 OB 被重新利用。"
+        },
+        "ipda": {
+          "title": "银行间价格传递算法",
+          "description": "在 IPDA 框架下，价格运行只有四种状态：盘整（Consolidation）、扩张（Expansion）、回撤（Retracement）与反转（Reversal），所有行情都从区间整理开始。盘整阶段中，折扣区或 SSL 被扫荡后可寻找做多机会，溢价区或 BSL 被扫荡后则可寻找做空机会；扩张阶段代表做市商重新定价，回撤阶段则是价格回补 FVG 后继续沿原方向运行。反转交易必须等待价格到达 HTF POI，并用 MSS/CISD 确认；在到达高周期关键位之前抢反转，胜率通常很低。"
+        },
+        "dealingRange": {
+          "title": "交易区间",
+          "description": "任何有意义的摆动高点与摆动低点，都可以划出一个交易区间：均衡点（EQ）上方是溢价区（Premium），下方是折扣区（Discount）；溢价区优先寻找做空，折扣区优先寻找做多。区间内的 OB、FVG 与流动性统称为 PDA（Premium Discount Arrays）；ERL（External Range Liquidity）指旧高低点，IRL（Internal Range Liquidity）指区间内的 OB 与 FVG，价格会持续在 ERL 与 IRL 之间寻找流动性。当前最吸引价格前往的 PDA 称为 DOL（Draw on Liquidity），是制定交易决策的核心依据；OTE（Optimal Trade Entry）通常落在 0.62 至 0.79 的斐波那契回撤区间，具备较好的盈亏比，但必须与其他条件共振使用。"
+        },
+        "advancedMarketStructure": {
+          "title": "进阶市场结构",
+          "description": "自上而下分析需要先在高周期（HTF）建立方向偏向（Bias）与 DOL，再到中周期（MTF）寻找交易机会，最后在低周期（LTF）细化进场位置，每个层级都有不同作用。PO3（Power of Three）是 ICT/SMC 中最基础的三段式模型，包含吸筹（Accumulation）、诱导（Manipulation）与派发（Distribution）；诱导阶段扫掉流动性后，价格通常会朝真正方向快速运行，标准差（STDV）-2 至 -2.5 常作为回撤目标，-3.5 至 -4 常作为反转目标。Market Maker Model（MMXM）描述 HTF 从 IRL 到 ERL 的运行，如何在 LTF 上完整展开；所有低周期行情最终都服务于高周期目标，当 LTF 价格抵达 HTF PDA 时，LTF 的运行方向往往会完全反转。"
+        },
+        "entry": {
+          "title": "进场",
+          "description": "进场前需要完成七件事：明确多空 Bias、找出 HTF POI、等待 MTF 流动性扫荡进入 HTF POI、确认 IRL / ERL / DOL、在 LTF 定位 MMXM、只在折扣区或溢价区寻找机会，并确认盈亏比大于 1:1 后再进场。三种核心进场模型包括 ICT 2022 Model（流动性扫荡 → MSS → 依托 FVG 进场）、Silver Bullet（同样条件，但只在三个指定 Kill Zone 内交易），以及 Unicorn Model（需要 FVG 与 Breaker Block 共振）。TGIF 模型只用于周五，利用强趋势周之后，周五容易回撤周内区间 20–30% 的特性；使用前需确认极值在周一或周二形成，周二到周四出现三根连续同向 K 线，再等待 MSS/CISD 确认后进场。"
+        }
+      }
+    }
+  }
+}
