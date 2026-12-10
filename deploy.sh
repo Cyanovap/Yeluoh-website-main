@@ -68,6 +68,12 @@ show_status() {
 report_failure() {
   local code=$?
   if [[ "$code" -ne 0 ]]; then
+    local current_release=""
+    current_release="$(readlink -f "$APP_ROOT/current" 2>/dev/null || true)"
+    if [[ -n "${RELEASE_DIR:-}" && -d "$RELEASE_DIR" && "$RELEASE_DIR" == "$APP_ROOT"/releases/* && "$RELEASE_DIR" != "$current_release" ]]; then
+      rm -rf -- "$RELEASE_DIR"
+      echo "已清理未激活的失败发布目录：$RELEASE_DIR"
+    fi
     echo
     echo "部署未完成（退出码 $code）。日志：$LOG_FILE"
     echo "可用命令检查状态：systemctl status yeluoh-website nginx"
@@ -87,8 +93,46 @@ install_system_packages() {
   log "安装系统依赖（Nginx、Certbot、Git、curl、编译工具）"
   export DEBIAN_FRONTEND=noninteractive
   apt-get update
-  apt-get install -y ca-certificates curl git nginx certbot python3-certbot-nginx build-essential openssl
+  apt-get install -y ca-certificates curl git nginx certbot python3-certbot-nginx build-essential openssl util-linux
   systemctl enable --now nginx
+}
+
+ensure_build_memory() {
+  local memory_mb swap_mb target_swap_mb required_mb free_disk_mb swap_file
+  memory_mb="$(awk '/MemTotal/ { print int($2 / 1024) }' /proc/meminfo)"
+  swap_mb="$(awk '/SwapTotal/ { print int($2 / 1024) }' /proc/meminfo)"
+  target_swap_mb=2048
+  swap_file="/swapfile-yeluoh-deploy"
+
+  log "构建内存：RAM ${memory_mb} MB，swap ${swap_mb} MB"
+  if (( memory_mb >= 4096 || swap_mb >= target_swap_mb )); then
+    return
+  fi
+
+  required_mb=$((target_swap_mb - swap_mb))
+  if [[ -e "$swap_file" ]]; then
+    [[ "$(blkid -p -s TYPE -o value "$swap_file" 2>/dev/null || true)" == "swap" ]] || die "$swap_file 已存在但不是有效 swap 文件，请检查后重试。"
+  else
+    free_disk_mb="$(df -Pm / | awk 'NR == 2 { print $4 }')"
+    (( free_disk_mb >= required_mb + 512 )) || die "剩余磁盘空间不足，无法安全创建 ${required_mb} MB swap；请先释放磁盘空间或增加服务器内存。"
+
+    log "低内存主机将配置 ${required_mb} MB 持久 swap，减少安装/构建被 OOM 终止的风险"
+    if ! fallocate -l "${required_mb}M" "$swap_file"; then
+      dd if=/dev/zero of="$swap_file" bs=1M count="$required_mb" conv=fsync status=progress
+    fi
+    chmod 600 "$swap_file"
+    mkswap "$swap_file" >/dev/null
+  fi
+
+  if ! awk -v path="$swap_file" 'NR > 1 && $1 == path { found = 1 } END { exit !found }' /proc/swaps; then
+    swapon "$swap_file"
+  fi
+  if ! grep -qE '^[[:space:]]*/swapfile-yeluoh-deploy[[:space:]]' /etc/fstab; then
+    printf '%s none swap sw 0 0\n' "$swap_file" >> /etc/fstab
+  fi
+
+  swap_mb="$(awk '/SwapTotal/ { print int($2 / 1024) }' /proc/meminfo)"
+  log "swap 已就绪：${swap_mb} MB"
 }
 
 read_domain_settings() {
@@ -177,16 +221,16 @@ fetch_release() {
 
   log "从 GitHub 拉取 ${DEPLOY_BRANCH} 分支"
   export GIT_TERMINAL_PROMPT=0
+  [[ ! -e "$release_dir" ]] || die "发布目录已存在：$release_dir"
+  RELEASE_DIR="$release_dir"
   if ! git clone --depth 1 --branch "$DEPLOY_BRANCH" "$REPO_URL" "$release_dir"; then
     die "GitHub 拉取失败。请确认仓库存在、分支名正确，并已配置 SSH Deploy Key 或仓库读取凭据。"
   fi
   chown -R "$APP_USER:$APP_USER" "$release_dir"
 
   log "安装项目依赖并构建生产版本"
-  runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" install --frozen-lockfile
-  runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" NEXT_PUBLIC_SITE_URL="https://${DOMAIN}" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" build
-
-  RELEASE_DIR="$release_dir"
+  runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" NODE_OPTIONS="--max-old-space-size=1024" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" install --frozen-lockfile --network-concurrency=4 --child-concurrency=1
+  runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" NEXT_PUBLIC_SITE_URL="https://${DOMAIN}" DEPLOY_LOW_MEMORY=1 NODE_OPTIONS="--max-old-space-size=1536" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" build
 }
 
 write_systemd_service() {
@@ -204,6 +248,7 @@ Environment=NODE_ENV=production
 Environment=PORT=$APP_PORT
 Environment=HOSTNAME=127.0.0.1
 Environment=NEXT_PUBLIC_SITE_URL=https://$DOMAIN
+Environment=DEPLOY_LOW_MEMORY=1
 ExecStart=$APP_ROOT/current/node_modules/.bin/next start --hostname 127.0.0.1 --port $APP_PORT
 Restart=always
 RestartSec=5
@@ -355,6 +400,7 @@ main() {
   show_status
   read_domain_settings
   install_system_packages
+  ensure_build_memory
   prepare_ssh_access
   install_node_and_pnpm
   make_service_user

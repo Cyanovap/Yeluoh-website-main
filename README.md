@@ -33,6 +33,8 @@ pnpm start
 
 根目录的 [`deploy.sh`](./deploy.sh) 面向 Ubuntu/Debian 主机，不使用 Docker。脚本会显示当前站点状态，拉取 GitHub 指定分支、安装 Node.js/pnpm 与 Nginx/Certbot、执行生产构建、用 systemd 启动 Next.js，并配置 Nginx HTTPS 反向代理。
 
+内存少于 4 GB 的主机上，脚本会在磁盘空间足够时自动准备持久 swap，并限制依赖安装及 Next.js 构建并发，避免内存不足导致部署被系统终止。
+
 首次运行会询问域名和 Let's Encrypt 联系邮箱。证书由 Certbot systemd timer 自动续期；再次运行脚本时会先显示当前状态，再部署最新代码。
 
 ### 部署前提
