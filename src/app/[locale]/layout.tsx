@@ -39,13 +39,59 @@ const notoSansSC = Noto_Sans_SC({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  title: "YELUOH TRADING | 最好的订单流中文交易社区",
-  description: "最好的订单流中文交易社区",
-  icons: {
-    icon: "/img/favicon.ico",
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const socialImage = new URL("/img/logo.png", siteUrl).toString();
+
+const localizedMetadata = {
+  en: {
+    title: "YELUOH TRADING | Order Flow Trading Community",
+    description:
+      "Order flow education and trader training for futures, commodities, and forex markets.",
+    locale: "en_US",
   },
-};
+  "zh-TW": {
+    title: "YELUOH TRADING｜訂單流中文交易社群",
+    description: "專注期貨、大宗商品與外匯市場的訂單流教學與交易者培訓。",
+    locale: "zh_TW",
+  },
+  "zh-CN": {
+    title: "YELUOH TRADING｜最好的订单流中文交易社区",
+    description: "专注期货、大宗商品与外汇市场的订单流教学与交易者培训。",
+    locale: "zh_CN",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const copy = localizedMetadata[locale as keyof typeof localizedMetadata] ?? localizedMetadata["zh-CN"];
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: copy.title,
+    description: copy.description,
+    icons: {
+      icon: "/img/favicon.ico",
+    },
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+      siteName: "YELUOH TRADING",
+      locale: copy.locale,
+      type: "website",
+      images: [{ url: socialImage, width: 1536, height: 1024, alt: "YELUOH TRADING" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.title,
+      description: copy.description,
+      images: [{ url: socialImage, alt: "YELUOH TRADING" }],
+    },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

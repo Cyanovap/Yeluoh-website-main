@@ -184,7 +184,7 @@ fetch_release() {
 
   log "安装项目依赖并构建生产版本"
   runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" install --frozen-lockfile
-  runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" build
+  runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" NEXT_PUBLIC_SITE_URL="https://${DOMAIN}" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" build
 
   RELEASE_DIR="$release_dir"
 }
@@ -203,6 +203,7 @@ WorkingDirectory=$APP_ROOT/current
 Environment=NODE_ENV=production
 Environment=PORT=$APP_PORT
 Environment=HOSTNAME=127.0.0.1
+Environment=NEXT_PUBLIC_SITE_URL=https://$DOMAIN
 ExecStart=$APP_ROOT/current/node_modules/.bin/next start --hostname 127.0.0.1 --port $APP_PORT
 Restart=always
 RestartSec=5
