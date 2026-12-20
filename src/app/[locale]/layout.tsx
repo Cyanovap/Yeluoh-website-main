@@ -12,6 +12,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { ZohoSupportLoader } from "@/components/layout/zoho-support-loader";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -116,6 +117,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`dark ${geistSans.variable} ${geistMono.variable} ${notoSansTC.variable} ${notoSansSC.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <ZohoSupportLoader />
         <NextIntlClientProvider>
           <Header />
           {children}

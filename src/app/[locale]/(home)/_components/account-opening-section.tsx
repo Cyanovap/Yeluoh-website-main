@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { ContactButton } from "@/components/layout/contact-button";
 
 const steps = ["requirements", "recommendation", "assistance"] as const;
 
@@ -36,14 +37,11 @@ export function AccountOpeningSection() {
         </div>
 
         <div className="mt-10 text-center">
-          <a
-            href="https://work.weixin.qq.com/kfid/kfc80f3cdf847a35988"
-            target="_blank"
-            rel="noopener noreferrer"
+          <ContactButton
             className="inline-flex rounded-xl bg-[#25ab00] px-7 py-3 font-semibold text-white transition-opacity hover:opacity-90"
           >
             {t("cta")}
-          </a>
+          </ContactButton>
         </div>
 
         <p className="mx-auto mt-8 max-w-4xl text-center text-xs leading-6 text-white/45">{t("disclaimer")}</p>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/container";
+import { ContactButton } from "@/components/layout/contact-button";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import {
   NavigationMenu,
@@ -79,14 +80,11 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
         <div className="flex items-center gap-3">
-          <a
-            href="https://work.weixin.qq.com/kfid/kfc80f3cdf847a35988"
-            target="_blank"
-            rel="noopener noreferrer"
+          <ContactButton
             className="whitespace-nowrap rounded-lg bg-[#25ab00] px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 sm:px-4"
           >
             {t("openAccount")}
-          </a>
+          </ContactButton>
           <LanguageSwitcher />
         </div>
       </Container>

@@ -3,18 +3,16 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useLocale } from "next-intl";
+import { ContactButton } from "@/components/layout/contact-button";
 
-const contactUrl = "https://work.weixin.qq.com/kfid/kfc80f3cdf847a35988";
 const previewUrls: Record<string, string> = {
-  "DOM剥头皮专讲（3个月）": "https://mp.weixin.qq.com/s/aQcmxK6jDKVy0DHrPw9FYw",
   "订单流价格行为进阶（3个月）": "https://mp.weixin.qq.com/s/Ia1m17cYADbY__2cpDsZ0A",
   "本地网络优化服务": "https://weixin.qq.com/sph/AUkS4VBviU",
 };
 
 const options = [
-  { id: "course", name: "DOM剥头皮专讲（3个月）", price: 2888, unit: "一次性" },
   { id: "advanced-course", name: "订单流价格行为进阶（3个月）", price: 4888, unit: "一次性" },
-  { id: "indicator", name: "交易指标", price: 2000, unit: "一次性" },
+  { id: "indicator", name: "NQ 关键位参考指标", price: 2000, unit: "一次性" },
   { id: "kyc-assistance", name: "KYC辅助", price: 423, unit: "一次性" },
   { id: "document-translation", name: "文件翻译服务（具备翻译资质）", price: 162, unit: "一次性" },
   { id: "network", name: "本地网络优化服务", price: 120, unit: "每月" },
@@ -22,9 +20,8 @@ const options = [
 ] as const;
 
 const optionNames = {
-  course: ["DOM剥头皮专讲（3个月）", "DOM 剝頭皮專講（3 個月）", "DOM Scalping Intensive (3 Months)"],
   "advanced-course": ["订单流价格行为进阶（3个月）", "訂單流價格行為進階（3 個月）", "Advanced Order Flow & Price Action (3 Months)"],
-  indicator: ["交易指标", "交易指標", "Trading Indicators"],
+  indicator: ["NQ 关键位参考指标", "NQ 關鍵位參考指標", "NQ Key Level Reference Indicator"],
   "kyc-assistance": ["KYC辅助", "KYC 協助", "KYC Assistance"],
   "document-translation": ["文件翻译服务（具备翻译资质）", "文件翻譯服務（具備翻譯資格）", "Certified Document Translation"],
   network: ["本地网络优化服务", "本地網路最佳化服務", "Local Network Optimization"],
@@ -40,17 +37,14 @@ export function TrainingOptions() {
   const tr = (cn: string, tw: string, en: string) => [cn, tw, en][languageIndex];
   const optionName = (id: OptionId) => optionNames[id][languageIndex];
   const detailTitles: Record<string, readonly string[]> = {
-    "DOM剥头皮专讲（3个月）": optionNames.course,
     "订单流价格行为进阶（3个月）": optionNames["advanced-course"],
-    "交易指标": optionNames.indicator,
+    "NQ 关键位参考指标": optionNames.indicator,
     "KYC辅助": optionNames["kyc-assistance"],
     "文件翻译服务（具备翻译资质）": optionNames["document-translation"],
     "本地网络优化服务": optionNames.network,
     "交易云平台": optionNames.cloud,
-    "学习软件安装": ["学习软件安装", "學習軟體安裝", "Trading Software Installation"],
   };
   const [selected, setSelected] = useState<OptionId[]>([]);
-  const [computers, setComputers] = useState(0);
   const [showOrder, setShowOrder] = useState(false);
   const [detailName, setDetailName] = useState<string | null>(null);
   const [inviteCode, setInviteCode] = useState("");
@@ -71,9 +65,8 @@ export function TrainingOptions() {
           : sum,
       0,
     );
-    const installation = computers * 666;
-    return { upfront: upfront + installation, monthly, firstPayment: upfront + installation + monthly };
-  }, [computers, selected]);
+    return { upfront, monthly, firstPayment: upfront + monthly };
+  }, [selected]);
 
   function toggleOption(id: OptionId) {
     setSelected((current) =>
@@ -124,7 +117,6 @@ export function TrainingOptions() {
       ...options
         .filter((option) => selected.includes(option.id))
         .map((option) => `${optionName(option.id)}  ${formatPrice(option.price)}${option.unit === "每月" ? `/${tr("月", "月", "mo")}` : ""}`),
-      ...(computers > 0 ? [`${detailTitles["学习软件安装"][languageIndex]} × ${computers}  ${formatPrice(computers * 666)}`] : []),
     ];
     context.fillStyle = "#ffffff";
     context.font = "32px Arial, sans-serif";
@@ -171,7 +163,13 @@ export function TrainingOptions() {
 
   return (
     <>
-      <aside aria-label="X 联系方式" className="fixed bottom-44 right-5 z-40 flex w-40 flex-col gap-3 rounded-2xl border border-border bg-background/95 p-3 text-foreground shadow-xl backdrop-blur">
+      <main className="min-h-screen bg-background px-(--page-inline) pb-36 pt-28 text-foreground">
+      <div className="mx-auto max-w-4xl">
+          <p className="mb-3 text-sm font-medium tracking-[0.2em] text-primary">YELUOH TRADING</p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{tr("服务选择", "服務選擇", "Choose Your Services")}</h1>
+          <p className="mt-3 max-w-2xl text-muted-foreground">{tr("按需选择课程与配套服务，金额会实时汇总。价格单位为人民币（¥）。", "按需選擇課程與配套服務，金額會即時彙總。價格單位為人民幣（¥）。", "Choose courses and add-on services; your total updates automatically. Prices are in CNY (¥).")}</p>
+      </div>
+      <aside aria-label="X 联系方式" className="mx-auto mb-8 flex max-w-4xl flex-wrap items-center gap-3 text-foreground">
         <h2 className="text-center text-sm font-semibold leading-5">我们会辅助和教导你</h2>
         <a href="https://x.com/khannan2000" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-xl border border-border px-2 py-2 text-xs transition-colors hover:bg-muted">
           <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">X</span>
@@ -182,62 +180,42 @@ export function TrainingOptions() {
           <span className="truncate">@chi32111</span>
         </a>
       </aside>
-      <main className="min-h-screen bg-background px-(--page-inline) pb-36 pt-28 text-foreground">
         <div className="mx-auto max-w-4xl">
-          <p className="mb-3 text-sm font-medium tracking-[0.2em] text-primary">YELUOH TRADING</p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{tr("服务选择", "服務選擇", "Choose Your Services")}</h1>
-          <p className="mt-3 max-w-2xl text-muted-foreground">{tr("按需选择课程与配套服务，金额会实时汇总。价格单位为人民币（¥）。", "按需選擇課程與配套服務，金額會即時彙總。價格單位為人民幣（¥）。", "Choose courses and add-on services; your total updates automatically. Prices are in CNY (¥).")}</p>
 
-          <div className="mt-8 flex flex-col gap-3 px-1 pt-2">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {options.map((option) => {
               const checked = selected.includes(option.id);
               return (
-                <div key={option.id} className={`service-slot w-full rounded-xl border p-4 transition-colors ${checked ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}>
-                  <div className="flex items-center justify-between gap-4">
+                <div key={option.id} className={`service-slot flex aspect-square min-w-0 flex-col justify-between rounded-xl border p-5 transition-colors ${checked ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}>
+                  <>
                     <div className="min-w-0">
                       <h2 className="font-medium leading-snug">{optionName(option.id)}</h2>
                       <p className="mt-1 text-lg font-semibold">{formatPrice(option.price)} <span className="text-xs font-normal text-muted-foreground">/ {option.unit === "每月" ? tr("月", "月", "month") : tr("一次性", "一次性", "one-time")}</span></p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
                       <button type="button" onClick={() => setDetailName(option.name)} className="rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10">{tr("查看详情", "查看詳情", "View details")}</button>
                       <button type="button" aria-label={checked ? tr(`移除${optionName(option.id)}`, `移除${optionName(option.id)}`, `Remove ${optionName(option.id)}`) : tr(`添加${optionName(option.id)}`, `加入${optionName(option.id)}`, `Add ${optionName(option.id)}`)} aria-pressed={checked} onClick={() => toggleOption(option.id)} className={`flex size-10 items-center justify-center rounded-full border text-2xl leading-none transition-colors ${checked ? "border-primary bg-primary/10 text-primary" : "border-primary bg-primary text-primary-foreground hover:opacity-85"}`}>{checked ? "✓" : "+"}</button>
                     </div>
-                  </div>
+                  </>
                 </div>
               );
             })}
 
-            <div className={`service-slot w-full rounded-xl border p-4 transition-colors ${computers > 0 ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}>
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <h2 className="font-medium leading-snug">{detailTitles["学习软件安装"][languageIndex]}</h2>
-                  <p className="mt-1 text-lg font-semibold">{formatPrice(666)} <span className="text-xs font-normal text-muted-foreground">/ {tr("台电脑", "台電腦", "computer")}</span></p>
-                </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <button type="button" onClick={() => setDetailName("学习软件安装")} className="rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10">{tr("查看详情", "查看詳情", "View details")}</button>
-                  <div className="flex items-center gap-2">
-                    <button type="button" aria-label={tr("减少电脑数量", "減少電腦數量", "Decrease computer count")} onClick={() => setComputers((count) => Math.max(0, count - 1))} className="size-9 rounded-full border border-border">−</button>
-                    <span className="min-w-6 text-center">{computers}</span>
-                    <button type="button" aria-label={tr("增加电脑数量", "增加電腦數量", "Increase computer count")} onClick={() => setComputers((count) => count + 1)} className="size-10 rounded-full border border-primary bg-primary text-2xl leading-none text-primary-foreground">+</button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           <p className="mt-5 text-sm text-muted-foreground">{tr("一次性费用与月费分开计算；月费按月收取，可按需选配。", "一次性費用與月費分開計算；月費按月收取，可按需選配。", "One-time charges and recurring monthly fees are calculated separately.")}</p>
         </div>
       </main>
 
-      <div className="fixed bottom-5 right-5 z-50 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur">
-        <div className="mb-3 flex items-end justify-between gap-3">
+      <div className="fixed bottom-4 left-4 z-40 flex max-w-[calc(100vw-6rem)] items-center gap-3 rounded-2xl border border-border bg-background/95 p-2 shadow-xl backdrop-blur sm:left-auto sm:right-24">
+        <div className="flex items-end gap-2">
           <div>
             <p className="text-xs text-muted-foreground">{tr("首期金额", "首期金額", "First payment")}</p>
             <p className="text-2xl font-semibold">{formatPrice(totals.firstPayment)}</p>
           </div>
           {totals.monthly > 0 && <p className="text-right text-xs text-muted-foreground">{tr("之后每月", "之後每月", "Then monthly")} {formatPrice(totals.monthly)}</p>}
         </div>
-        <button type="button" onClick={() => setShowOrder(true)} className="w-full rounded-xl bg-primary px-4 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90">{tr("查看订单", "查看訂單", "Review order")}</button>
+        <button type="button" onClick={() => setShowOrder(true)} className="shrink-0 rounded-xl bg-primary px-3 py-2 font-medium text-primary-foreground transition-opacity hover:opacity-90">{tr("查看订单", "查看訂單", "Review order")}</button>
       </div>
 
       {showOrder && (
@@ -252,14 +230,13 @@ export function TrainingOptions() {
             </div>
             <div className="my-5 space-y-3 text-sm">
               {options.filter((option) => selected.includes(option.id)).map((option) => <div key={option.id} className="flex justify-between gap-4"><span>{optionName(option.id)}</span><span>{formatPrice(option.price)}{option.unit === "每月" ? `/${tr("月", "月", "mo")}` : ""}</span></div>)}
-              {computers > 0 && <div className="flex justify-between gap-4"><span>{detailTitles["学习软件安装"][languageIndex]} × {computers}</span><span>{formatPrice(computers * 666)}</span></div>}
               <div className="border-t border-border pt-3 font-semibold">{tr("首期合计", "首期合計", "First payment total")} <span className="float-right">{formatPrice(totals.firstPayment)}</span></div>
               {totals.monthly > 0 && <div className="flex justify-between text-muted-foreground"><span>{tr("后续月费", "後續月費", "Recurring monthly")}</span><span>{formatPrice(totals.monthly)}/{tr("月", "月", "mo")}</span></div>}
             </div>
             <label className="mb-3 block text-sm font-medium" htmlFor="invite-code">{tr("邀请码", "邀請碼", "Referral code")}</label>
             <input id="invite-code" value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} placeholder={tr("填写邀请码（选填）", "填寫邀請碼（選填）", "Enter referral code (optional)")} className="mb-3 w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" />
             <button type="button" onClick={exportConfigPoster} className="mb-3 w-full rounded-xl border border-border px-4 py-3 font-medium transition-colors hover:bg-muted">{tr("导出配置单", "匯出配置單", "Export configuration")}</button>
-            <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-primary px-4 py-3 text-center font-medium text-primary-foreground">{tr("联系客服确认并下单", "聯絡客服確認並下單", "Contact support to place order")}</a>
+            <ContactButton onClick={() => setShowOrder(false)} className="block w-full rounded-xl bg-primary px-4 py-3 text-center font-medium text-primary-foreground">{tr("联系客服确认并下单", "聯絡客服確認並下單", "Contact support to place order")}</ContactButton>
             <p className="mt-3 text-xs text-muted-foreground">{tr("此页面用于费用估算，最终订单与付款请联系客服确认。", "此頁面用於費用估算，最終訂單與付款請聯絡客服確認。", "This page provides an estimate. Contact support to confirm your order and payment.")}</p>
           </section>
         </div>
@@ -273,17 +250,7 @@ export function TrainingOptions() {
               <button type="button" aria-label={tr("关闭详情", "關閉詳情", "Close details")} onClick={() => setDetailName(null)} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">✕</button>
             </div>
             <div className="mt-5 rounded-xl bg-muted p-4 text-sm leading-6 text-muted-foreground">
-              {detailName === "DOM剥头皮专讲（3个月）" ? (
-                <>
-                  <p className="mb-2 font-medium text-foreground">{tr("课程大纲", "課程大綱", "Course outline")}</p>
-                  <ul className="list-inside list-disc space-y-1">
-                    <li>{tr("流动性缺口", "流動性缺口", "Liquidity gaps")}</li>
-                    <li>{tr("盘口节奏", "盤口節奏", "Order book rhythm")}</li>
-                    <li>{tr("挂单变化", "掛單變化", "Limit order changes")}</li>
-                    <li>{tr("进出场风控", "進出場風控", "Entry, exit & risk management")}</li>
-                  </ul>
-                </>
-              ) : detailName === "订单流价格行为进阶（3个月）" ? (
+              {detailName === "订单流价格行为进阶（3个月）" ? (
                 <>
                   <p className="mb-2 font-medium text-foreground">{tr("课程大纲", "課程大綱", "Course outline")}</p>
                   <ul className="list-inside list-disc space-y-1">
@@ -294,7 +261,7 @@ export function TrainingOptions() {
                     <li>{tr("执行和风控", "執行與風控", "Execution & risk management")}</li>
                   </ul>
                 </>
-              ) : detailName === "交易指标" ? (
+              ) : detailName === "NQ 关键位参考指标" ? (
                 <ul className="list-inside list-disc space-y-1">
                   <li>ATAS 模板</li>
                   <li>TradingView {tr("关键位指标", "關鍵位指標", "key-level indicator")}</li>
@@ -317,34 +284,6 @@ export function TrainingOptions() {
                 </>
               ) : detailName === "交易云平台" ? (
                 <p>{tr("香港云电脑，连接上即可使用。提供专线优化，可预装需要的软件。", "香港雲端電腦，連線後即可使用。提供專線最佳化，也可預先安裝所需軟體。", "A Hong Kong cloud PC that is ready to use once connected, with optimized routing and optional software pre-installation.")}</p>
-              ) : detailName === "学习软件安装" ? (
-                <div className="space-y-4">
-                  <div>
-                    <p className="mb-1 font-medium text-foreground">{tr("可安装的订单流软件", "可安裝的訂單流軟體", "Order flow software available for installation")}</p>
-                    <p>Jigsaw Daytradr、Bookmap、Deepchart</p>
-                  </div>
-                  <div>
-                    <p className="mb-2 font-medium text-foreground">{tr("电脑最低配置", "電腦最低規格", "Minimum computer requirements")}</p>
-                    <div className="overflow-x-auto">
-                      <table className="w-full min-w-[30rem] border-collapse text-left text-xs sm:text-sm">
-                        <thead>
-                          <tr className="border-b border-border text-foreground">
-                            <th className="w-24 min-w-24 py-2 pr-3">{tr("硬件项目", "硬體項目", "Component")}</th>
-                            <th className="py-2">{tr("最低配置要求", "最低規格要求", "Minimum requirements")}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr className="border-b border-border/60"><th className="w-24 min-w-24 py-2 pr-3 font-medium">{tr("处理器", "處理器", "Processor")}</th><td className="py-2">{tr("Intel Core i5-6600、i5-7500、i3-8100，或 AMD Ryzen 5 1600 及更新型号", "Intel Core i5-6600、i5-7500、i3-8100，或 AMD Ryzen 5 1600 及更新型號", "Intel Core i5-6600, i5-7500, i3-8100, AMD Ryzen 5 1600, or newer")}</td></tr>
-                          <tr className="border-b border-border/60"><th className="w-24 min-w-24 py-2 pr-3 font-medium">{tr("内存", "記憶體", "Memory")}</th><td className="py-2">{tr("至少 8 GB RAM", "至少 8 GB RAM", "8 GB RAM minimum")}</td></tr>
-                          <tr className="border-b border-border/60"><th className="w-24 min-w-24 py-2 pr-3 font-medium">{tr("存储空间", "儲存空間", "Storage")}</th><td className="py-2">{tr("至少 80 GB 可用磁盘空间", "至少 80 GB 可用磁碟空間", "80 GB available disk space or more")}</td></tr>
-                          <tr className="border-b border-border/60"><th className="w-24 min-w-24 py-2 pr-3 font-medium">{tr("显卡", "顯示卡", "Video card")}</th><td className="py-2">{tr("兼容 DirectX 11 和 OpenGL 4.0，显存至少 4 GB。Heatmap 热力图渲染需要 Vulkan。", "相容 DirectX 11 和 OpenGL 4.0，顯示記憶體至少 4 GB。Heatmap 熱力圖渲染需要 Vulkan。", "DirectX 11 and OpenGL 4.0 compatible, with at least 4 GB VRAM. Vulkan is required for Heatmap rendering.")}</td></tr>
-                          <tr className="border-b border-border/60"><th className="w-24 min-w-24 py-2 pr-3 font-medium">{tr("操作系统", "作業系統", "Operating system")}</th><td className="py-2">{tr("Windows 10 或更高版本", "Windows 10 或更新版本", "Windows 10 or later")}</td></tr>
-                          <tr><th className="w-24 min-w-24 py-2 pr-3 font-medium">{tr("网络连接", "網路連線", "Internet")}</th><td className="py-2">{tr("最低 30 Mbps，推荐 100 Mbps 或更高", "最低 30 Mbps，建議 100 Mbps 或更高", "Minimum 30 Mbps; 100 Mbps or higher recommended")}</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
               ) : (
                 <>
                   <p>{tr("【测试信息】", "【測試資訊】", "[Sample information]")}</p>

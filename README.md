@@ -50,7 +50,7 @@ pnpm start
 sudo bash deploy.sh
 ```
 
-后续更新仍执行同一命令。可设置 `APP_DIR`、`REPO_URL`、`DEPLOY_BRANCH`、`DOMAIN` 和 `LETSENCRYPT_EMAIL` 覆盖默认值。应用目录默认为 `/var/www/yeluoh-website-main`，日志位于 `/var/log/yeluoh-deploy.log`。
+后续更新仍执行同一命令。脚本从 GitHub 拉取并构建新版本，健康检查通过后清理上一版本的 Next.js 构建缓存，保留已保存的域名和证书。可设置 `APP_DIR`、`REPO_URL`、`DEPLOY_BRANCH` 和 `LETSENCRYPT_EMAIL` 覆盖相应默认值。应用目录默认为 `/var/www/yeluoh-website-main`，日志位于 `/var/log/yeluoh-deploy.log`。
 
 ## 项目文件
 

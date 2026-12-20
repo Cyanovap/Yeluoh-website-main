@@ -18,7 +18,7 @@ SERVICE_FILE="/etc/systemd/system/yeluoh-website.service"
 LOG_FILE="/var/log/yeluoh-deploy.log"
 
 if [[ "${EUID}" -ne 0 ]]; then
-  echo "请使用 root 权限运行：sudo bash deploy.sh" >&2
+  echo "Run as root: sudo bash deploy.sh" >&2
   exit 1
 fi
 
@@ -28,40 +28,40 @@ chmod 640 "$LOG_FILE"
 exec > >(tee -a "$LOG_FILE") 2>&1
 
 log() { printf '\n[%s] %s\n' "$(date '+%F %T')" "$*"; }
-die() { log "错误：$*"; exit 1; }
+die() { log "Error: $*"; exit 1; }
 
 show_status() {
-  log "当前运行状态"
+  log "Current status"
   for unit in yeluoh-website nginx; do
     if systemctl is-active --quiet "$unit"; then
-      printf '  %-18s 运行中\n' "$unit"
+      printf '  %-18s Running\n' "$unit"
     else
-      printf '  %-18s 未运行\n' "$unit"
+      printf '  %-18s Not running\n' "$unit"
     fi
   done
 
   if [[ -L "$APP_ROOT/current" ]]; then
-    printf '  当前发布版本      %s\n' "$(readlink -f "$APP_ROOT/current")"
+    printf '  Current release   %s\n' "$(readlink -f "$APP_ROOT/current")"
   else
-    echo "  当前发布版本      尚未部署"
+    echo "  Current release   Not deployed"
   fi
 
   if [[ -f "$DOMAIN_FILE" ]]; then
     local saved_domain
     saved_domain="$(<"$DOMAIN_FILE")"
-    printf '  绑定域名          %s\n' "$saved_domain"
+    printf '  Bound domain      %s\n' "$saved_domain"
     if command -v curl >/dev/null 2>&1 && curl --connect-timeout 2 --max-time 5 -fsS "http://127.0.0.1:${APP_PORT}/" -o /dev/null; then
-      echo "  应用健康检查      正常（localhost:${APP_PORT}）"
+      echo "  Health check      OK (localhost:${APP_PORT})"
     else
-      echo "  应用健康检查      失败或尚未启动"
+      echo "  Health check      Failed or not started"
     fi
     if [[ -f "/etc/letsencrypt/live/${saved_domain}/fullchain.pem" ]] && command -v openssl >/dev/null 2>&1; then
-      printf '  TLS 证书到期      %s\n' "$(openssl x509 -enddate -noout -in "/etc/letsencrypt/live/${saved_domain}/fullchain.pem" | cut -d= -f2-)"
+      printf '  TLS expiry        %s\n' "$(openssl x509 -enddate -noout -in "/etc/letsencrypt/live/${saved_domain}/fullchain.pem" | cut -d= -f2-)"
     else
-      echo "  TLS 证书          尚未签发"
+      echo "  TLS certificate   Not issued"
     fi
   else
-    echo "  绑定域名          首次部署时输入"
+    echo "  Bound domain      Enter during initial deployment"
   fi
 }
 
@@ -72,25 +72,25 @@ report_failure() {
     current_release="$(readlink -f "$APP_ROOT/current" 2>/dev/null || true)"
     if [[ -n "${RELEASE_DIR:-}" && -d "$RELEASE_DIR" && "$RELEASE_DIR" == "$APP_ROOT"/releases/* && "$RELEASE_DIR" != "$current_release" ]]; then
       rm -rf -- "$RELEASE_DIR"
-      echo "已清理未激活的失败发布目录：$RELEASE_DIR"
+      echo "Removed failed, inactive release directory: $RELEASE_DIR"
     fi
     echo
-    echo "部署未完成（退出码 $code）。日志：$LOG_FILE"
-    echo "可用命令检查状态：systemctl status yeluoh-website nginx"
+    echo "Deployment incomplete (exit code $code). Log: $LOG_FILE"
+    echo "Check status with: systemctl status yeluoh-website nginx"
   fi
 }
 trap report_failure EXIT
 
 require_debian() {
-  [[ -r /etc/os-release ]] || die "无法识别 Linux 发行版。"
+  [[ -r /etc/os-release ]] || die "Cannot identify Linux distribution."
   # shellcheck disable=SC1091
   . /etc/os-release
-  [[ "${ID:-}" == "ubuntu" || "${ID:-}" == "debian" ]] || die "当前脚本只支持 Ubuntu/Debian，检测到 ${PRETTY_NAME:-未知系统}。"
-  command -v apt-get >/dev/null 2>&1 || die "找不到 apt-get。"
+  [[ "${ID:-}" == "ubuntu" || "${ID:-}" == "debian" ]] || die "Only Ubuntu/Debian is supported. Detected ${PRETTY_NAME:-unknown system}."
+  command -v apt-get >/dev/null 2>&1 || die "apt-get not found."
 }
 
 install_system_packages() {
-  log "安装系统依赖（Nginx、Certbot、Git、curl、编译工具）"
+  log "Installing system dependencies (Nginx, Certbot, Git, curl, build tools)"
   export DEBIAN_FRONTEND=noninteractive
   apt-get update
   apt-get install -y ca-certificates curl git nginx certbot python3-certbot-nginx build-essential openssl util-linux
@@ -104,19 +104,19 @@ ensure_build_memory() {
   target_swap_mb=2048
   swap_file="/swapfile-yeluoh-deploy"
 
-  log "构建内存：RAM ${memory_mb} MB，swap ${swap_mb} MB"
+  log "Build memory: RAM ${memory_mb} MB, swap ${swap_mb} MB"
   if (( memory_mb >= 4096 || swap_mb >= target_swap_mb )); then
     return
   fi
 
   required_mb=$((target_swap_mb - swap_mb))
   if [[ -e "$swap_file" ]]; then
-    [[ "$(blkid -p -s TYPE -o value "$swap_file" 2>/dev/null || true)" == "swap" ]] || die "$swap_file 已存在但不是有效 swap 文件，请检查后重试。"
+    [[ "$(blkid -p -s TYPE -o value "$swap_file" 2>/dev/null || true)" == "swap" ]] || die "$swap_file exists but is not a valid swap file. Check it and retry."
   else
     free_disk_mb="$(df -Pm / | awk 'NR == 2 { print $4 }')"
-    (( free_disk_mb >= required_mb + 512 )) || die "剩余磁盘空间不足，无法安全创建 ${required_mb} MB swap；请先释放磁盘空间或增加服务器内存。"
+    (( free_disk_mb >= required_mb + 512 )) || die "Insufficient disk space to safely create ${required_mb} MB of swap. Free disk space or add RAM."
 
-    log "低内存主机将配置 ${required_mb} MB 持久 swap，减少安装/构建被 OOM 终止的风险"
+    log "Configuring ${required_mb} MB of persistent swap to reduce the risk of out-of-memory termination during installation and builds"
     if ! fallocate -l "${required_mb}M" "$swap_file"; then
       dd if=/dev/zero of="$swap_file" bs=1M count="$required_mb" conv=fsync status=progress
     fi
@@ -132,7 +132,7 @@ ensure_build_memory() {
   fi
 
   swap_mb="$(awk '/SwapTotal/ { print int($2 / 1024) }' /proc/meminfo)"
-  log "swap 已就绪：${swap_mb} MB"
+  log "Swap ready: ${swap_mb} MB"
 }
 
 read_domain_settings() {
@@ -142,8 +142,8 @@ read_domain_settings() {
   if [[ -s "$DOMAIN_FILE" ]]; then
     DOMAIN="$(<"$DOMAIN_FILE")"
   else
-    read -r -p "请输入绑定域名（例如 example.com）：" DOMAIN
-    [[ "$DOMAIN" =~ ^([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$ ]] || die "域名格式无效。"
+    read -r -p "Enter the domain name (e.g. example.com): " DOMAIN
+    [[ "$DOMAIN" =~ ^([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$ ]] || die "Invalid domain name."
     printf '%s\n' "$DOMAIN" > "$DOMAIN_FILE"
     chmod 640 "$DOMAIN_FILE"
   fi
@@ -153,11 +153,19 @@ read_domain_settings() {
   elif [[ -s "$EMAIL_FILE" ]]; then
     CERT_EMAIL="$(<"$EMAIL_FILE")"
   else
-    read -r -p "请输入证书到期通知邮箱：" CERT_EMAIL
+    read -r -p "Enter the email address for certificate notices: " CERT_EMAIL
   fi
-  [[ "$CERT_EMAIL" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] || die "邮箱格式无效。"
+  [[ "$CERT_EMAIL" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] || die "Invalid email address."
   printf '%s\n' "$CERT_EMAIL" > "$EMAIL_FILE"
   chmod 640 "$EMAIL_FILE"
+}
+
+detect_existing_deployment() {
+  IS_UPDATE=0
+  if [[ -L "$APP_ROOT/current" && -d "$APP_ROOT/current" && -s "$DOMAIN_FILE" ]]; then
+    IS_UPDATE=1
+    log "Existing deployment detected. Updating from GitHub with the saved domain."
+  fi
 }
 
 prepare_ssh_access() {
@@ -176,10 +184,10 @@ prepare_ssh_access() {
 
   export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
   if ! git ls-remote "$REPO_URL" HEAD >/dev/null 2>&1; then
-    log "GitHub 仓库暂时无法读取：$REPO_URL"
-    echo "如果这是私有仓库，请先在 GitHub 创建仓库，然后将下方公钥添加到仓库 Settings → Deploy keys（只读），再重新运行脚本："
+    log "Cannot read GitHub repository: $REPO_URL"
+    echo "For a private repository, add the public key below to Settings > Deploy keys with read access, then rerun this script:"
     cat /root/.ssh/id_ed25519.pub
-    die "GitHub 访问未配置，尚未开始部署。"
+    die "GitHub access is not configured. Deployment has not started."
   fi
 }
 
@@ -190,7 +198,7 @@ install_node_and_pnpm() {
   fi
 
   if [[ "$installed_major" != "$NODE_MAJOR" ]]; then
-    log "安装 Node.js ${NODE_MAJOR}.x"
+    log "Installing Node.js ${NODE_MAJOR}.x"
     curl -fsSL "https://deb.nodesource.com/setup_${NODE_MAJOR}.x" -o /tmp/nodesource-setup.sh
     bash /tmp/nodesource-setup.sh
     apt-get install -y nodejs
@@ -201,10 +209,10 @@ install_node_and_pnpm() {
     current_pnpm="$(pnpm --version 2>/dev/null || true)"
   fi
   if [[ "$current_pnpm" != "$PNPM_VERSION" ]]; then
-    log "安装 pnpm ${PNPM_VERSION}"
+    log "Installing pnpm ${PNPM_VERSION}"
     npm install --global "pnpm@${PNPM_VERSION}"
   fi
-  [[ "$(/usr/bin/node -p 'process.versions.node.split(".")[0]')" == "$NODE_MAJOR" ]] || die "Node.js 主版本不匹配。"
+  [[ "$(/usr/bin/node -p 'process.versions.node.split(".")[0]')" == "$NODE_MAJOR" ]] || die "Node.js major version mismatch."
 }
 
 make_service_user() {
@@ -219,16 +227,16 @@ fetch_release() {
   release_stamp="$(date -u '+%Y%m%d%H%M%S')-$$"
   release_dir="$APP_ROOT/releases/$release_stamp"
 
-  log "从 GitHub 拉取 ${DEPLOY_BRANCH} 分支"
+  log "Cloning branch ${DEPLOY_BRANCH} from GitHub"
   export GIT_TERMINAL_PROMPT=0
-  [[ ! -e "$release_dir" ]] || die "发布目录已存在：$release_dir"
+  [[ ! -e "$release_dir" ]] || die "Release directory already exists: $release_dir"
   RELEASE_DIR="$release_dir"
   if ! git clone --depth 1 --branch "$DEPLOY_BRANCH" "$REPO_URL" "$release_dir"; then
-    die "GitHub 拉取失败。请确认仓库存在、分支名正确，并已配置 SSH Deploy Key 或仓库读取凭据。"
+    die "GitHub clone failed. Check the repository, branch name, and SSH deploy key or read credentials."
   fi
   chown -R "$APP_USER:$APP_USER" "$release_dir"
 
-  log "安装项目依赖并构建生产版本"
+  log "Installing dependencies and building the production release"
   runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" NODE_OPTIONS="--max-old-space-size=1024" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" install --frozen-lockfile --network-concurrency=4 --child-concurrency=1
   runuser -u "$APP_USER" -- env HOME="/var/lib/${APP_USER}" NEXT_PUBLIC_SITE_URL="https://${DOMAIN}" DEPLOY_LOW_MEMORY=1 NODE_OPTIONS="--max-old-space-size=1536" PATH="/usr/local/bin:/usr/bin:/bin" pnpm --dir "$release_dir" build
 }
@@ -326,12 +334,12 @@ EOF
 configure_certificate() {
   local cert_file="/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"
   if [[ ! -s "$cert_file" ]]; then
-    log "为 ${DOMAIN} 申请 Let's Encrypt 证书"
+    log "Requesting a Let's Encrypt certificate for ${DOMAIN}"
     write_nginx_http_config
     certbot certonly --nginx --non-interactive --agree-tos --email "$CERT_EMAIL" -d "$DOMAIN"
   fi
 
-  [[ -s "$cert_file" ]] || die "证书未生成。请确认域名 DNS 已指向本机且 TCP 80/443 可从公网访问。"
+  [[ -s "$cert_file" ]] || die "Certificate was not created. Check that DNS points to this host and TCP ports 80/443 are publicly accessible."
   write_nginx_tls_config
 
   install -d -m 755 /etc/letsencrypt/renewal-hooks/deploy
@@ -355,7 +363,7 @@ activate_release() {
   write_systemd_service
   if ! systemctl restart yeluoh-website; then
     rollback_release "$previous_target"
-    die "应用服务启动失败，已尝试回滚。"
+    die "Application service failed to start. Rollback was attempted."
   fi
 
   local healthy=0
@@ -368,7 +376,15 @@ activate_release() {
   done
   if [[ "$healthy" -ne 1 ]]; then
     rollback_release "$previous_target"
-    die "应用健康检查未通过，已尝试回滚。"
+    die "Application health check failed. Rollback was attempted."
+  fi
+
+  # Keep the previous release available for rollback, but discard its build cache.
+  if [[ "$IS_UPDATE" -eq 1 && -n "$previous_target" && "$previous_target" == "$APP_ROOT"/releases/* && "$previous_target" != "$RELEASE_DIR" ]]; then
+    if [[ -d "$previous_target/.next/cache" ]]; then
+      log "Removing the previous release's Next.js build cache"
+      rm -rf -- "$previous_target/.next/cache"
+    fi
   fi
 }
 
@@ -393,11 +409,12 @@ prune_releases() {
 
 main() {
   require_debian
-  [[ "$APP_ROOT" == /* && "$APP_ROOT" != "/" && "$APP_ROOT" != "/var" && "$APP_ROOT" != "/var/www" && "$APP_ROOT" != *".."* && "$APP_ROOT" != *[[:space:]]* ]] || die "APP_DIR 必须是安全的绝对路径，且不能包含空格或 ..。"
-  [[ "$APP_USER" =~ ^[a-z_][a-z0-9_-]{0,30}$ ]] || die "APP_USER 格式无效。"
-  [[ "$APP_PORT" =~ ^[0-9]{1,5}$ ]] && (( APP_PORT >= 1 && APP_PORT <= 65535 )) || die "APP_PORT 必须是 1 到 65535 之间的端口。"
-  [[ "$DEPLOY_BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ && "$DEPLOY_BRANCH" != *".."* && "$DEPLOY_BRANCH" != */ ]] || die "DEPLOY_BRANCH 格式无效。"
+  [[ "$APP_ROOT" == /* && "$APP_ROOT" != "/" && "$APP_ROOT" != "/var" && "$APP_ROOT" != "/var/www" && "$APP_ROOT" != *".."* && "$APP_ROOT" != *[[:space:]]* ]] || die "APP_DIR must be a safe absolute path without spaces or .. ."
+  [[ "$APP_USER" =~ ^[a-z_][a-z0-9_-]{0,30}$ ]] || die "Invalid APP_USER format."
+  [[ "$APP_PORT" =~ ^[0-9]{1,5}$ ]] && (( APP_PORT >= 1 && APP_PORT <= 65535 )) || die "APP_PORT must be between 1 and 65535."
+  [[ "$DEPLOY_BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ && "$DEPLOY_BRANCH" != *".."* && "$DEPLOY_BRANCH" != */ ]] || die "Invalid DEPLOY_BRANCH format."
   show_status
+  detect_existing_deployment
   read_domain_settings
   install_system_packages
   ensure_build_memory
@@ -406,17 +423,21 @@ main() {
   make_service_user
   fetch_release
   activate_release
-  configure_certificate
+  if [[ "$IS_UPDATE" -eq 1 && -s "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" && -s "/etc/letsencrypt/live/${DOMAIN}/privkey.pem" ]]; then
+    log "Keeping the existing domain, TLS certificate, and Nginx configuration"
+  else
+    configure_certificate
+  fi
 
   if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q 'Status: active'; then
     ufw allow 'Nginx Full' >/dev/null
   fi
 
   prune_releases
-  log "部署完成"
+  log "Deployment complete"
   show_status
-  printf '\n网站地址：https://%s\n' "$DOMAIN"
-  printf '部署日志：%s\n' "$LOG_FILE"
+  printf '\nWebsite: https://%s\n' "$DOMAIN"
+  printf 'Deployment log: %s\n' "$LOG_FILE"
 }
 
 main "$@"
