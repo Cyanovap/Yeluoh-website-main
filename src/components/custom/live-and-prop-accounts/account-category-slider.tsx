@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { ContactButton } from "@/components/layout/contact-button";
+import { AccountOpeningButton } from "@/components/layout/account-opening-button";
 
 const categories = ["CFD", "Futures", "PropFirms"] as const;
 
@@ -304,11 +304,11 @@ export function AccountCategorySlider() {
         </section>
       </div>
       <aside aria-label={text("咨询与开户", "諮詢與開戶", "Account inquiries")} className="fixed bottom-4 left-4 z-40 flex max-w-[calc(100vw-6rem)] flex-col gap-1 rounded-2xl border border-border bg-background/95 p-2 text-foreground shadow-xl backdrop-blur sm:left-auto sm:right-24">
-        <ContactButton
+        <AccountOpeningButton
           className="rounded-xl bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
           {text("咨询开户", "諮詢開戶", "Ask about opening an account")}
-        </ContactButton>
+        </AccountOpeningButton>
         <a
           href="https://www.earn2trade.com/?a_pid=Anstark"
           target="_blank"
